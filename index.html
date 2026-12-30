@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Rodados Dany | Bicicletería en Monte Grande</title>
+<meta name="claude:search" content="Propuesta de sitio web para Rodados Dany, bicicletería de Monte Grande. Al bajar, una bicicleta amarilla en 3D se arma pieza por pieza sobre fondo naranja y sale andando. Muestra modelos, un taller en 3D con opciones para tocar, historia, preguntas, mapa, redes y contacto por WhatsApp.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Bicicletas rodado 29, 26 e infantiles, repuestos y taller en Alem 590, frente a la Plaza Mitre de Monte Grande. Consultá modelos por WhatsApp.">
+<meta name="robots" content="noindex"><!-- Es una propuesta: sacar esta línea al publicar la versión oficial -->
+<meta name="theme-color" content="#ffe135">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Rodados Dany | Bicicletería en Monte Grande">
+<meta property="og:description" content="Bicicletas, repuestos y taller en Alem 590, frente a la Plaza Mitre.">
+<!-- Al publicar, completar: <meta property="og:image" content="https://TU-DOMINIO/img/portada.jpg"> -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BicycleStore","name":"Rodados Dany","telephone":"+54 9 11 3354-2908","address":{"@type":"PostalAddress","streetAddress":"Leandro N. Alem 590","addressLocality":"Monte Grande","addressRegion":"Buenos Aires","postalCode":"1842","addressCountry":"AR"},"geo":{"@type":"GeoCoordinates","latitude":-34.820282,"longitude":-58.465063},"areaServed":"Esteban Echeverría","sameAs":["https://www.instagram.com/rodadosdanymg/","https://www.facebook.com/rodadosdanymg/"]}
+</script>
+<script>
+/* Si el equipo puede mostrar 3D, se prepara el recorrido antes de dibujar la página. Si no, queda la foto con los pasos. */
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches && window.WebGLRenderingContext) document.documentElement.classList.add('vivo');
+</script>
+<link rel="icon" href="img/logo.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,75..125,400..900;1,75..125,400..900&family=Bevan:ital@0;1&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="barra">
+  <nav aria-label="Secciones"><a href="#bicis">Bicis</a><a href="#taller">Taller</a><a href="#historia">Historia</a><a href="#local">El local</a></nav>
+  <details class="menu"><summary>Menú</summary><div><a href="#bicis">Bicis</a><a href="#taller">Taller</a><a href="#historia">Historia</a><a href="#preguntas">Preguntas</a><a href="#local">El local</a></div></details>
+  <a class="marca" href="#inicio" aria-label="Rodados Dany, volver al inicio"><img id="logo" src="img/logo.webp" width="96" height="96" alt="Rodados Dany"></a>
+  <a class="btn negro" data-wa="Hola Rodados Dany, les escribo desde la web." href="https://wa.me/5491133542908" target="_blank" rel="noopener">WhatsApp</a>
+</header>
+
+<main>
+<!-- ========== PORTADA: la bici que se arma ========== -->
+<section class="armado" id="inicio" aria-label="La bici se arma">
+  <div class="escena">
+    <div class="cielo" aria-hidden="true"></div>
+    <img class="fija" src="img/portada.webp" width="1500" height="872" alt="Mountain bike amarilla con las piezas separadas, lista para armar">
+    <canvas id="tresd" aria-hidden="true"></canvas>
+    <ol class="pasos">
+      <li class="paso portada on">
+        <h1><small>Rodados Dany, bicicletería en Monte Grande</small><span>Elegís la bici y salís andando</span></h1>
+        <p>Te la entregamos armada, regulada y revisada por nuestros mecánicos.</p>
+        <div class="fila"><a class="btn amarillo" href="#bicis">Ver las bicis</a><a class="btn linea" data-wa="Hola Rodados Dany, estoy buscando una bici. ¿Me asesoran?" href="https://wa.me/5491133542908" target="_blank" rel="noopener">Pedir asesoramiento</a></div>
+      </li>
+      <li class="paso"><h2>Primero, el cuadro</h2><p>De aluminio en nuestras mountain, con suspensión adelante. Algunos modelos traen bloqueo en la horquilla, para no perder fuerza en el asfalto.</p></li>
+      <li class="paso"><h2>Las ruedas</h2><p>Rodado 29 para la calle y la tierra, rodado 26 para trucos y rodados infantiles para los más chicos.</p></li>
+      <li class="paso"><h2>Los frenos</h2><p>A disco. Los mecánicos van con cable y son simples de mantener. Los hidráulicos van con líquido y frenan con menos fuerza en la mano.</p></li>
+      <li class="paso"><h2>Los cambios</h2><p>Mountain con Shimano de 21 velocidades. Los regulamos antes de que te la lleves.</p></li>
+      <li class="paso"><h2>Lista para andar</h2><p>Sale con factura, el papel que te piden para asegurarla.</p><div class="fila"><a class="btn negro" href="#bicis">Ver las bicis</a></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ========== BICIS ==========
+     Para cambiar un modelo: editá el nombre, los datos y el mensaje de WhatsApp (data-wa). -->
+<section class="bicis" id="bicis">
+  <div class="cab"><h2>Bicicletas rodado 29, 26 e infantiles</h2><p>Escribinos y te confirmamos colores, talles, precio y stock del día.</p></div>
+  <div class="grilla">
+    <article class="f-naranja"><img src="img/venzo.webp" width="900" height="600" loading="lazy" alt="Mountain bike negra, imagen ilustrativa">
+      <h3>Venzo Skyline</h3><p>Para calle, caminos y senderos. Viene con cubiertas Maxxis.</p>
+      <dl><div><dt>Rodado</dt><dd>29</dd></div><div><dt>Frenos</dt><dd>Disco hidráulico</dd></div><div><dt>Cambios</dt><dd>21, Shimano</dd></div><div><dt>Horquilla</dt><dd>Con bloqueo</dd></div></dl>
+      <a class="btn negro" data-wa="Hola Rodados Dany, quiero consultar por la Venzo Skyline rodado 29: precio, colores y stock." href="https://wa.me/5491133542908" target="_blank" rel="noopener">Consultar la Venzo</a></article>
+    <article class="f-amarillo"><img src="img/samurai.webp" width="900" height="600" loading="lazy" alt="Mountain bike roja, imagen ilustrativa">
+      <h3>Samurai 3.0</h3><p>Cuadro de aluminio y transmisión Shimano completa.</p>
+      <dl><div><dt>Rodado</dt><dd>29</dd></div><div><dt>Frenos</dt><dd>Disco mecánico</dd></div><div><dt>Cambios</dt><dd>21, Shimano</dd></div><div><dt>Horquilla</dt><dd>Con bloqueo</dd></div></dl>
+      <a class="btn negro" data-wa="Hola Rodados Dany, quiero consultar por la Samurai 3.0 rodado 29: precio, colores y stock." href="https://wa.me/5491133542908" target="_blank" rel="noopener">Consultar la Samurai</a></article>
+    <article class="f-claro"><img src="img/moove.webp" width="900" height="600" loading="lazy" alt="Mountain bike azul, imagen ilustrativa">
+      <h3>Moove MTB</h3><p>Cómoda y versátil, para usar todos los días.</p>
+      <dl><div><dt>Rodado</dt><dd>29</dd></div><div><dt>Frenos</dt><dd>Disco mecánico</dd></div><div><dt>Cambios</dt><dd>21, Shimano</dd></div><div><dt>Horquilla</dt><dd>Con suspensión</dd></div></dl>
+      <a class="btn negro" data-wa="Hola Rodados Dany, quiero consultar por la Moove MTB rodado 29: precio, colores y stock." href="https://wa.me/5491133542908" target="_blank" rel="noopener">Consultar la Moove</a></article>
+    <article class="f-claro"><img src="img/nover.webp" width="900" height="600" loading="lazy" alt="Mountain bike blanca, imagen ilustrativa">
+      <h3>Nover A5 Mountain</h3><p>Para arrancar en mountain.</p>
+      <dl><div><dt>Rodado</dt><dd>29</dd></div><div><dt>Frenos</dt><dd>A disco</dd></div><div><dt>Cambios</dt><dd>21</dd></div><div><dt>Horquilla</dt><dd>Con suspensión</dd></div></dl>
+      <a class="btn negro" data-wa="Hola Rodados Dany, quiero consultar por la Nover A5 Mountain rodado 29: precio, colores y stock." href="https://wa.me/5491133542908" target="_blank" rel="noopener">Consultar la Nover</a></article>
+    <article class="f-naranja"><img src="img/stunt.webp" width="900" height="600" loading="lazy" alt="Bici de trucos amarilla y negra, imagen ilustrativa">
+      <h3>Moove Stunt</h3><p>Dirt jump de aluminio, para trucos y freestyle.</p>
+      <dl><div><dt>Rodado</dt><dd>26</dd></div><div><dt>Frenos</dt><dd>Disco hidráulico</dd></div><div><dt>Cambios</dt><dd>7, monoplato</dd></div><div><dt>Horquilla</dt><dd>Con suspensión</dd></div></dl>
+      <a class="btn negro" data-wa="Hola Rodados Dany, quiero consultar por la Moove Stunt Dirt Jump rodado 26: precio, colores y stock." href="https://wa.me/5491133542908" target="_blank" rel="noopener">Consultar la Stunt</a></article>
+    <article class="f-amarillo"><img src="img/chicos.webp" width="900" height="600" loading="lazy" alt="Bici infantil naranja con rueditas, imagen ilustrativa">
+      <h3>Primeras bicis</h3><p>Decinos la edad y cuánto mide, y te decimos qué rodado le va.</p>
+      <dl class="edades"><div><dt>2 a 4 años</dt><dd>Rodado 12</dd></div><div><dt>4 a 6 años</dt><dd>Rodado 16</dd></div><div><dt>6 a 10 años</dt><dd>Rodado 20</dd></div><div><dt>10 a 13 años</dt><dd>Rodado 24</dd></div></dl>
+      <a class="btn negro" data-wa="Hola Rodados Dany, busco una bici infantil. Edad y altura: " href="https://wa.me/5491133542908" target="_blank" rel="noopener">Consultar para chicos</a></article>
+  </div>
+  <p class="aviso">Imágenes ilustrativas de la propuesta: en la versión final van las fotos reales de cada bici. Las edades son una guía general.</p>
+</section>
+
+<!-- ========== TALLER ==========
+     Título, bici y opciones entran juntos en una pantalla. Los textos de cada opción se cambian en script.js -->
+<section class="taller" id="taller">
+  <div class="txt"><h2>Taller de bicicletas</h2><p>Service y puesta a punto de todos los rodados. Tocá lo que le pasa a tu bici.</p></div>
+  <div class="vista"><img id="fotoTaller" src="img/t-cambios.webp" width="1200" height="1000" loading="lazy" alt="Detalle de piñones y cadena"></div>
+  <div class="ctrl">
+    <div class="fallas" role="group" aria-label="Qué le pasa a tu bici">
+      <button type="button" data-falla="cambios" aria-pressed="true">Salta la cadena</button>
+      <button type="button" data-falla="frenos" aria-pressed="false">Frena poco</button>
+      <button type="button" data-falla="ruedas" aria-pressed="false">Rueda torcida</button>
+      <button type="button" data-falla="service" aria-pressed="false">Service completo</button>
+    </div>
+    <p id="consejo" aria-live="polite">Puede ser la regulación de los cambios o una cadena gastada. Conviene no forzarla hasta que la veamos.</p>
+    <a class="btn negro" id="pedirTaller" data-wa="Hola Rodados Dany, a mi bici le salta la cadena. ¿Cuándo la puedo llevar al taller?" href="https://wa.me/5491133542908" target="_blank" rel="noopener">Preguntar cuándo llevarla</a>
+  </div>
+</section>
+
+<!-- ========== HISTORIA ========== -->
+<section class="historia" id="historia">
+  <img src="img/logo.webp" width="320" height="320" loading="lazy" alt="Logo de Rodados Dany">
+  <div>
+    <h2>Una familia de Monte Grande, entre bicis desde los 80</h2>
+    <p>Los hermanos Ferradas nacieron y crecieron en Esteban Echeverría. Daniel, el mayor, abrió el primer local en Luciano Valette. El trato con los vecinos los hizo crecer hasta llegar a Alem 590, frente a la Plaza Mitre.</p>
+    <p>Hoy te sigue atendiendo la familia.</p>
+    <a class="enlace" href="https://www.instagram.com/rodadosdanymg/" target="_blank" rel="noopener">Somos 25 mil en Instagram</a>
+  </div>
+</section>
+
+<!-- ========== PREGUNTAS ========== -->
+<section class="preguntas" id="preguntas">
+  <h2>Antes de comprar</h2>
+  <div>
+    <details open><summary>¿La bici sale lista para usar?</summary><p>Sí. La entregamos armada, regulada y revisada por nuestros mecánicos.</p></details>
+    <details><summary>¿Me dan factura?</summary><p>Sí. Con la factura podés asegurar la bici.</p></details>
+    <details><summary>¿Se puede pagar en cuotas?</summary><p>Aceptamos tarjetas. Las cuotas y los descuentos cambian según la promo del momento: escribinos y te pasamos el número final.</p></details>
+    <details><summary>¿También venden repuestos y accesorios?</summary><p>Sí. Mandanos una foto de lo que necesitás cambiar y te decimos si lo tenemos.</p></details>
+    <details><summary>¿Hacen envíos?</summary><p>Contanos tu zona por WhatsApp y lo vemos.</p></details>
+  </div>
+</section>
+
+<!-- ========== EL LOCAL: datos, mapa y redes ========== -->
+<section class="local" id="local">
+  <div class="datos">
+    <h2>Alem 590, frente a la Plaza Mitre</h2>
+    <dl>
+      <div><dt>Dirección</dt><dd>Leandro N. Alem 590, Monte Grande</dd></div>
+      <div><dt>Horario</dt><dd>De 9:00 a 19:30. Domingos cerrado</dd></div>
+      <div><dt>WhatsApp</dt><dd>11 3354-2908</dd></div>
+    </dl>
+    <a class="btn amarillo" href="https://www.google.com/maps/search/?api=1&query=Rodados+Dany+Leandro+N.+Alem+590+Monte+Grande" target="_blank" rel="noopener">Cómo llegar</a>
+  </div>
+  <div class="lugar">
+    <div class="mapa" id="mapa">
+      <a href="https://www.google.com/maps/search/?api=1&query=Rodados+Dany+Leandro+N.+Alem+590+Monte+Grande" target="_blank" rel="noopener" aria-label="Abrir la ubicación en Google Maps">
+        <img src="img/mapa.webp" width="995" height="780" loading="lazy" alt="Mapa del centro de Monte Grande: el local está sobre Leandro N. Alem, en la esquina de la plaza">
+        <span class="pin"><img src="img/logo.webp" width="60" height="60" alt=""></span>
+      </a>
+    </div>
+    <p class="credito">Mapa: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p>
+  </div>
+  <div class="redes"><h3>Seguinos</h3>
+    <a href="https://www.instagram.com/rodadosdanymg/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+    <a href="https://www.facebook.com/rodadosdanymg/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M14 22v-8h2.8l.5-3.4H14V8.500c0-1 .4-1.700 1.800-1.700h1.700V3.800C17 3.700 16 3.600 15 3.600c-2.700 0-4.400 1.600-4.400 4.500v2.500H7.700V14h2.900v8z"/></svg><span>Facebook</span></a>
+    <a data-wa="Hola Rodados Dany, les escribo desde la web." href="https://wa.me/5491133542908" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 20.500 5 16.300A8.700 8.700 0 1 1 8.200 19.400z"/><path d="M9 8.700c0 3.300 3 6.300 6.300 6.300l1-1.700-2.100-1.200-1 .9a5 5 0 0 1-2.200-2.200l.9-1L10.700 7.700z"/></svg><span>WhatsApp</span></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Rodados Dany, bicicletería en Monte Grande</p>
+  <p>Propuesta de diseño de Cecilia B, <a href="https://quieromiwebahora.com.ar" target="_blank" rel="noopener">quieromiwebahora.com.ar</a>. No es el sitio oficial del local.</p>
+</footer>
+
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script defer src="bici.js"></script>
+<script defer src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+/* Colores del logo: naranja, amarillo y tinta */
+:root{color-scheme:light;--nar:#e4512f;--rojo:#c93a34;--ama:#ffe135;--tin:#1e0f0c;--bla:#fff;--cla:#f1eeec;--barra:68px;--lado:max(5vw,18px);--tit:Bevan,"Alfa Slab One",Rockwell,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:var(--barra);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bla);color:var(--tin);font:500 17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,dl,dd{margin:0;padding:0}ol{list-style:none}img{display:block;max-width:100%;height:auto}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+h1,h2{font-family:var(--tit);font-weight:400;line-height:1.06;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,58px)}
+p{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--tin);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 24px;border:0;border-radius:27px;font-weight:750;font-size:17px;line-height:1.15;text-align:center;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.amarillo{background:var(--ama);color:var(--tin)}.negro{background:var(--tin);color:var(--bla)}.linea{box-shadow:inset 0 0 0 2.5px currentColor}
+.fila{display:flex;flex-wrap:wrap;gap:12px}
+.aviso{font-size:14.5px;line-height:1.45;max-width:78ch}
+.cab{display:grid;gap:14px;max-width:760px}.cab p{font-size:19px;max-width:56ch}
+
+/* Barra de arriba: el logo va al medio y rueda al bajar o subir */
+.barra{position:sticky;top:0;z-index:10;height:var(--barra);padding:0 var(--lado);display:grid;grid-template:var(--barra)/minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;background:var(--ama)}
+.barra nav{display:flex;gap:4px;margin-left:-12px}.barra nav a,.menu a{padding:12px;font-weight:750;text-decoration:none;white-space:nowrap}.barra nav a:hover,.menu a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.marca{align-self:start;display:block;padding:6px;margin-top:4px;border-radius:50%;background:var(--ama)}.marca img{width:92px;height:92px}
+.barra .btn{min-height:46px;padding:10px 20px;font-size:16px;justify-self:end}
+.menu{display:none;border:0!important;position:relative}.menu summary{padding:0 18px;min-height:46px;font-size:16px;border-radius:23px;box-shadow:inset 0 0 0 2.5px var(--tin);display:inline-flex}.menu summary::after{display:none}
+.menu div{position:absolute;top:58px;left:0;display:grid;min-width:200px;padding:10px;border-radius:16px;background:var(--bla);box-shadow:0 12px 32px rgb(30 15 12/.3)}
+@media(max-width:860px){.barra nav{display:none}.menu{display:block}.marca img{width:78px;height:78px}}
+
+/* Portada: sin 3D se ve la foto y los pasos en lista; con 3D la bici se arma al bajar */
+.armado{background:linear-gradient(var(--nar) 78%,var(--ama) 92%,var(--bla));position:relative}
+.escena{padding:32px var(--lado) 56px;overflow:clip}
+#tresd,.cielo{display:none}
+.pasos{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.portada{grid-column:1/-1}
+.paso{display:grid;gap:16px;align-content:start;justify-items:start}
+.paso h2{font-size:clamp(34px,4.2vw,56px)}
+.paso p{font-size:19px;line-height:1.45;font-weight:600;max-width:34ch}
+h1 span,.paso h2{display:block;color:var(--ama);font-style:italic;-webkit-text-stroke:.16em var(--tin);paint-order:stroke fill;filter:drop-shadow(.05em .06em 0 var(--tin))}
+h1{font-size:clamp(42px,5vw,74px);line-height:1.04;max-width:9em}
+h1 small{display:block;font:750 20px/1.2 Archivo,sans-serif;color:var(--tin);margin-bottom:14px}
+.vivo .armado{background:none;height:calc((100svh - var(--barra))*5.4)}
+/* Degradé: al final del recorrido el naranja pasa a amarillo y a blanco, sin corte con la sección que sigue */
+.vivo .cielo{display:block;position:absolute;left:0;right:0;top:0;height:320%;background:linear-gradient(var(--nar) 32%,#f08a3a 44%,var(--ama) 54%,#fff3a6 62%,var(--bla) 69%);visibility:hidden}
+.vivo .escena{background:var(--nar);position:sticky;top:var(--barra);height:calc(100svh - var(--barra));padding:0}
+.vivo .fija{display:none}
+.vivo #tresd{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;opacity:0;transition:opacity .35s}.vivo.lista #tresd{opacity:1}
+.vivo .pasos{display:block;position:absolute;inset:0;pointer-events:none}
+.vivo .paso{position:absolute;left:var(--lado);top:50%;width:min(400px,36vw);transform:translateY(-42%);opacity:0;visibility:hidden;transition:opacity .28s,transform .45s cubic-bezier(.2,.8,.2,1),visibility .28s}
+.vivo .portada{width:min(560px,42vw)}@media(min-width:861px){h1{max-width:7.7em}}
+.vivo .paso.on{opacity:1;visibility:visible;transform:translateY(-50%)}.vivo .paso.on a{pointer-events:auto}
+@media(max-width:860px){
+  .vivo .paso,.vivo .portada{width:auto;right:var(--lado);top:auto;bottom:34px;transform:translateY(14px);gap:12px}.vivo .paso.on{transform:none}
+  .vivo .paso:not(.portada){min-height:205px}
+  .paso p{font-size:17.5px;max-width:42ch}h1{font-size:clamp(36px,10.8vw,58px)}h1 small{font-size:17px;margin-bottom:10px}.portada .fila{gap:8px;flex-wrap:nowrap}.portada .btn{flex:1 1 auto;padding-inline:12px;font-size:16px}
+}
+
+/* Bicis */
+.bicis,.preguntas,.local{padding:clamp(56px,7vw,104px) var(--lado)}
+.bicis{display:grid;gap:36px;background:linear-gradient(var(--bla) calc(100% - 340px),#fff3a6 calc(100% - 240px),var(--ama) calc(100% - 160px),#f08a3a calc(100% - 60px),var(--nar));padding-bottom:300px}
+.grilla{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+article{display:flex;flex-direction:column;gap:12px;padding:20px 24px 24px;border-radius:18px}
+.f-naranja{background:var(--nar)}.f-amarillo{background:var(--ama)}.f-claro{background:var(--cla)}
+article img{width:calc(100% + 24px);max-width:none;margin:0 -12px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}article:hover img{transform:translateX(10px)}
+h3{font:400 29px/1.08 var(--tit)}
+article p{font-weight:600}article dl{margin-top:auto;padding-top:8px}
+article dl div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-top:1.5px solid var(--tin)}dt{font-weight:500}article dd{font-weight:800;text-align:right}
+article .btn{width:100%;margin-top:4px}
+@media(max-width:1080px){.grilla{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:660px){.grilla{grid-template-columns:minmax(0,1fr)}}
+
+/* Taller: todo en una pantalla */
+.taller{background:var(--nar);height:calc(100svh - var(--barra));min-height:600px;max-height:940px;position:relative;display:grid;grid-template-columns:minmax(0,min(440px,36vw));align-content:center;gap:26px;padding:28px var(--lado)}
+.txt,.ctrl{position:relative;z-index:1;pointer-events:none}.ctrl button,.ctrl a{pointer-events:auto}
+.txt{display:grid;gap:12px}.txt p{font-size:19px;font-weight:600}
+.taller h2{color:var(--ama);font-style:italic;-webkit-text-stroke:.16em var(--tin);paint-order:stroke fill;filter:drop-shadow(.05em .06em 0 var(--tin))}
+/* la bici ocupa todo el fondo del taller y se esfuma en los bordes, así no se ve cortada */
+.vista{position:absolute;inset:0}.vista::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--nar),rgb(228 81 47/0) 9%,rgb(228 81 47/0) 88%,var(--nar))}
+.vista img{position:absolute;right:var(--lado);top:10%;width:46%;height:80%;object-fit:contain}
+.vivo .vista img{display:none}
+.ctrl{display:grid;gap:16px;justify-items:start}
+.fallas{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.fallas button{min-height:56px;padding:8px 14px;border-radius:16px;border:2.5px solid var(--tin);background:none;font-weight:800;line-height:1.15;transition:background .2s,transform .15s}.fallas button:active{transform:scale(.97)}
+.fallas button[aria-pressed=true]{background:var(--ama)}
+#consejo{min-height:4.6em;font-weight:600}
+@media(max-width:860px){.taller{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);gap:10px;padding:38px var(--lado) 18px;align-content:stretch}.txt{gap:6px}.txt p{font-size:16px;line-height:1.35}.taller h2{font-size:clamp(28px,8vw,46px)}.vista{position:relative;inset:auto;margin:0 calc(var(--lado)*-1)}.vista img{right:0;top:0;width:100%;height:100%}.ctrl{gap:10px}.fallas{gap:8px}.fallas button{min-height:48px;font-size:16px}#consejo{font-size:15.5px;line-height:1.35;min-height:4.1em}.ctrl .btn{width:100%;min-height:50px}}
+@media(min-width:560px) and (max-width:860px){.fallas{grid-template-columns:repeat(4,1fr)}#consejo{min-height:2.8em}}
+
+@media(min-width:861px){.vista::after{background:linear-gradient(var(--nar),rgb(228 81 47/0) 9%,rgb(228 81 47/0) 88%,var(--nar)),linear-gradient(90deg,var(--nar) 33%,rgb(228 81 47/0) 42%)}}
+
+/* Historia */
+.historia{background:linear-gradient(var(--nar),#f2953b 22%,var(--ama) 60%);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(32px,6vw,96px);align-items:center;padding:clamp(72px,10vw,150px) var(--lado)}
+.historia img{width:min(100%,400px);border:12px solid var(--bla);border-radius:50%;justify-self:center}
+.historia>div{display:grid;gap:18px;justify-items:start}.historia p{font-size:20px;font-weight:600;max-width:54ch}
+.enlace{font-weight:800;font-size:19px;text-decoration-thickness:3px;text-underline-offset:5px;padding:10px 0}
+@media(max-width:860px){.historia{grid-template-columns:minmax(0,1fr)}.historia img{width:200px;justify-self:start}}
+
+/* Preguntas */
+.vivo .bicis{padding-top:40px}
+.preguntas{background:linear-gradient(var(--ama),#fff3a6 110px,var(--bla) 230px,var(--bla) calc(100% - 330px),#fff3a6 calc(100% - 250px),var(--ama) calc(100% - 180px),#ee7f38 calc(100% - 80px),var(--rojo));padding-bottom:320px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:28px clamp(32px,6vw,96px)}
+details{border-top:2.5px solid var(--tin)}details:last-child{border-bottom:2.5px solid var(--tin)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:18px 0;font-size:20px;font-weight:750}summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:12px;height:12px;border:solid var(--tin);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+details p{padding:0 32px 22px 0;max-width:62ch;font-size:18px}
+@media(max-width:860px){.preguntas{grid-template-columns:minmax(0,1fr)}}
+
+/* El local */
+.local{background:var(--rojo);color:var(--bla);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px clamp(32px,5vw,80px);align-items:center;padding-top:clamp(40px,5vw,72px)}
+.datos{display:grid;gap:28px;justify-items:start}
+.local h2{font-size:clamp(36px,4.6vw,66px);color:var(--ama)}
+.local dl{display:grid;gap:14px;width:100%}.local dl div{border-top:2px solid currentColor;padding-top:12px}.local dd{font-size:20px;font-weight:750;line-height:1.35}
+.local :focus-visible{outline-color:var(--ama)}
+.mapa{position:relative;aspect-ratio:995/780;border-radius:22px;overflow:hidden;background:#f2efe9}
+.mapa a{display:block}.mapa a>img{width:100%;height:100%}.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pin{position:absolute;left:24.7%;top:51.5%;width:72px;height:72px;margin:-86px 0 0 -36px;padding:6px;border-radius:50% 50% 50% 4px;background:var(--tin);transform:rotate(-45deg);transform-origin:36px 86px}
+.pin img{width:60px;height:60px;transform:rotate(45deg)}
+.credito{font-size:14px;margin-top:10px}
+.redes{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-top:2px solid currentColor;padding-top:28px}.redes h3{margin-right:auto}
+.redes a{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:10px 22px;border-radius:28px;background:var(--bla);color:var(--tin);font-weight:800;text-decoration:none;transition:transform .15s,background .15s}.redes a:hover{background:var(--ama);transform:translateY(-2px)}
+@media(max-width:860px){.local{grid-template-columns:minmax(0,1fr)}.redes h3{width:100%}.pin{scale:.8}}
+
+/* Entrada de cada bloque: desde abajo al bajar, desde arriba al subir */
+@media(max-width:860px){.anima{--dx:0px!important}}
+.anima{opacity:0;transform:translate(var(--dx,0px),70px);transition:opacity .55s,transform .8s cubic-bezier(.16,.9,.25,1);transition-delay:var(--d,0s)}
+.anima.arriba{transform:translate(var(--dx,0px),-70px)}
+.anima.ver{opacity:1;transform:none}
+footer{background:var(--tin);color:var(--bla);padding:26px var(--lado);display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-size:15px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
